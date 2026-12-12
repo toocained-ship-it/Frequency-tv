@@ -47,7 +47,7 @@
         android:theme="@style/Theme.IptvTv">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".splashactivity"
             android:exported="true"
             android:screenOrientation="landscape">
             <intent-filter>
