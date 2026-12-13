@@ -232,7 +232,7 @@ interaction.interactions.collect { if (it is androidx.compose.foundation.interac
 }
 @Composable
 fun AppLogo(modifier: Modifier = Modifier) =
-androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(org.imdtv.iptvtv.R.drawable.frequency_logo), contentDescription = null, modifier = modifier)
+androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(org.imdtv.iptvtv.R.drawable.frequency_logo), contentDescription = null, modifier = modifier.size(width = 140.dp, height = 60.dp))
 @Composable
 fun InfoBar(text: AnnotatedString, modifier: Modifier = Modifier) = Text(text, fontSize = 14.sp, color = Color.White,
 modifier = modifier.background(Color(0xCC1A1C24), RoundedCornerShape(20.dp)).padding(horizontal = 20.dp, vertical = 9.dp))
