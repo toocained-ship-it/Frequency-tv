@@ -57,3 +57,4 @@ class SplashActivity : ComponentActivity(), SurfaceHolder.Callback {
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
+}
