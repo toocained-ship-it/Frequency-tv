@@ -18,7 +18,7 @@ android {
     defaultConfig {
         applicationId = "org.frequency.tv"
         // 25: Fire Stick 4K 1st gen (Fire OS 6 = Android 7.1) said "problem parsing the package" at 26 (#30).
-        minSdk = 25
+        minSdk = 26
         targetSdk = 35
         versionCode = 20
         versionName = "1.1.0"
