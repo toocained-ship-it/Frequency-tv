@@ -45,7 +45,7 @@ import kotlin.math.roundToInt
 /** The logo's animation when the app opens from cold. A key or a tap skips it. */
 class Opening(play: Boolean) {
     enum class Phase { PLAYING, COVERING, GONE }
-    var phase by mutableStateOf(if (play) Phase.PLAYING else Phase.GONE)
+    var phase by mutableStateOf(Phase.GONE)
     val playing get() = phase == Phase.PLAYING
     fun end() { if (playing) phase = Phase.COVERING }
     /** Not this time: the screens start at once. */
