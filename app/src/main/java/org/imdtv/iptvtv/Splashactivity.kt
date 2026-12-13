@@ -1,4 +1,4 @@
-package org.hari14.iptvtv
+package org.imdtv.iptvtv
 
 import android.content.Intent
 import android.net.Uri
