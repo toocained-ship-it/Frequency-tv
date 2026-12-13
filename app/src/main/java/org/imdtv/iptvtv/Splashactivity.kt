@@ -7,27 +7,38 @@ import android.widget.VideoView
 import androidx.activity.ComponentActivity
 
 class SplashActivity : ComponentActivity() {
+    private var navigated = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_splash)
+        try {
+            setContentView(R.layout.activity_splash)
+            val videoView = findViewById<VideoView>(R.id.splashVideoView)
+            val videoUri = Uri.parse("android.resource://$packageName/${R.raw.frequency_splash}")
 
-        val videoView = findViewById<VideoView>(R.id.splashVideoView)
-        val videoUri = Uri.parse("android.resource://$packageName/${R.raw.frequency_splash}")
-        videoView.setVideoURI(videoUri)
+            videoView.setOnPreparedListener { mp ->
+                mp.isLooping = false
+                videoView.start()
+            }
 
-        videoView.setOnCompletionListener {
+            videoView.setOnCompletionListener {
+                goToMain()
+            }
+
+            videoView.setOnErrorListener { _, _, _ ->
+                goToMain()
+                true
+            }
+
+            videoView.setVideoURI(videoUri)
+        } catch (e: Exception) {
             goToMain()
         }
-
-        videoView.setOnErrorListener { _, _, _ ->
-            goToMain()
-            true
-        }
-
-        videoView.start()
     }
 
     private fun goToMain() {
+        if (navigated) return
+        navigated = true
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
