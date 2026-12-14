@@ -131,7 +131,7 @@ fun WelcomeScreen(phoneForm: @Composable (Modifier) -> Unit, onRemote: () -> Uni
                 PillButton(stringResource(R.string.pl_sync_follower), onClick = onFollow)
             }
         }
-        phoneForm(Modifier.width(280.dp))
+    
     }
 }
 
